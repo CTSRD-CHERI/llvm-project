@@ -384,6 +384,15 @@ def CSetHigh        : Cheri_rr<0x16, "csethigh">;
 def : MnemonicAlias<"schi", "csethigh">;
 def CSetMTE        : Cheri_rr<0x17, "csetmte">;
 def CSetTLOC       : Cheri_rr<0x18, "csettloc">;
+// Capability-derived ID location; retain the legacy scalar encoding for ABI use.
+def CSetIDLoc      : Cheri_rr<0x1b, "csetidloc", GPCR, GPCR>;
+// Claim the generation in a user capability using private metadata authority.
+let hasSideEffects = 1, mayLoad = 1, mayStore = 1 in
+ def CClaimID : Cheri_rr<0x1c, "cclaimid", GPR, GPCR, GPCR>;
+let hasSideEffects = 1, mayLoad = 1, mayStore = 1 in
+ def CSetID : RVInstR4<0, 0, OPC_CUSTOM_3, (outs GPCR:$rd),
+                       (ins GPCR:$rs1, GPCR:$rs2, GPR:$rs3),
+                       "csetid", "$rd, $rs1, $rs2, $rs3">;
 def CSetMemMTE     : Cheri_rr<0x19, "csetmemmte">;
 def CSetTMode     : Cheri_rr<0x1a, "csettmode">;
 
