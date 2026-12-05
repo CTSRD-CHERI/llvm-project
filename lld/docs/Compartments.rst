@@ -39,18 +39,22 @@ contains the union of all of the symbols described by these arrays.
 Each array lists a collection of things that have the same type, and
 individual entries in each array are evaluated as regular shell globs.
 The ``symbols`` array contains a list of ELF symbol names.  The
-``files`` array contains a list of static linkage input files (object
-files).  An entry in the ``files`` array is matched against the
-basename of input files if the entry does not contain any path
-separator characters; otherwise it is matched against whatever path is
-provided on the linker command line.
+``files`` array contains a list of static linkage input files
+(archives or object files).  An entry in the ``files`` array is
+matched against the basename of input files if the entry does not
+contain any path separator characters; otherwise it is matched against
+whatever path is provided on the linker command line.  For archive
+input files, a file specification can include an optional suffix
+containing a glob of object files from the archive.  The suffix is
+separated by a `:` character from the archive name.
 
 Sample syntax::
 
   "compartments": {
     "crc32": { "symbols": ["calculate_crc32c"] },
     "one": { "files": ["one.*o", "oneb*.o"] },
-    "two": { "symbols": ["counter_str"] }
+    "two": { "symbols": ["counter_str"] },
+    "three": { "files": ["libthree.a", "libfour.a:three*"] }
   }
 
 
